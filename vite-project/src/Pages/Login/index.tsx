@@ -13,21 +13,24 @@ interface RegisterFormValues {
   password: string;
   confirmPassword: string;
 }
-
+//定义Login和Register表单的值类型
 export default function Login() {
  const navigate = useNavigate();
   const [activeKey, setActiveKey] = useState<'login' | 'register'>('login');
+  //定义当前激活的选项卡，默认为Login选项卡
   const [formLogin] = Form.useForm<LoginFormValues>();
   const [formRegister] = Form.useForm<RegisterFormValues>();
 
   const onLoginFinish: FormProps<LoginFormValues>['onFinish'] = () => {
     navigate('/Home');
   };
+  //定义登录表单提交成功后的回调函数，跳转到Home页面
 
   const onRegisterFinish: FormProps<RegisterFormValues>['onFinish'] = () => {
     setActiveKey('login');
     formRegister.resetFields();
   };
+  //定义注册表单提交成功后的回调函数，切换到Login选项卡并重置注册表单
 
   const loginChildren = (
     <Form
@@ -63,6 +66,7 @@ export default function Login() {
       </Form.Item>
     </Form>
   );
+  //定义登录表单的内容，包括用户名和密码输入框，以及登录按钮
 
   const registerChildren = (
     <Form
@@ -115,12 +119,14 @@ export default function Login() {
         </Button>
       </Form.Item>
     </Form>
+    //定义注册表单的内容，包括用户名、密码和确认密码输入框，以及注册按钮
   );
 
   const items: TabsProps['items'] = [
     { key: 'login', label: '登录', children: loginChildren },
     { key: 'register', label: '注册', children: registerChildren },
   ];
+  //定义选项卡的内容，包括登录和注册两个选项卡，每个选项卡对应一个表单
 
   const theme = {
     token: {
@@ -161,8 +167,10 @@ export default function Login() {
       },
     },
   };
+  //定义主题样式，包括颜色、边框、圆角等属性，应用于按钮、选项卡、输入框和卡片组件
 
   const currentTitle = items.find((item) => item.key === activeKey)?.label;
+  //根据当前激活的选项卡，获取对应的标题，用于显示在卡片组件的头部
 
   return (
     <div
@@ -210,4 +218,5 @@ export default function Login() {
       </ConfigProvider>
     </div>
   );
+  //渲染
 }
